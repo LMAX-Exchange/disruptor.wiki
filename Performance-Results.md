@@ -52,15 +52,12 @@ We could have used [ConcurrentLinkedQueue](http://download.oracle.com/javase/1.5
 
 The results below are for 2.2Ghz Core i7-2720QM running Java 1.6.0_25 64-bit on Ubuntu 11.04.
 
-|_. |_. Array Blocking Queue (ns) |_. Disruptor (ns) |
-|<. Mean Latency |=. 32,757 |<. 52 | 
-|<. 99% observations less than |=. 2,097,152 |<. 128 | 
-|<. 99.99% observations less than |=. 4,194,304 |<. 8,192 | 
-
-|| || **Array Blocking Queue (ns)** || **Disruptor (ns)** || 
-|| Mean Latency || 32,757 || 52 || 
-|| 99% observations less than || 2,097,152 || 128 || 
-|| 99.99% observations less than || 4,194,304 || 8,192 || 
+<table>
+ <tr><th/><th>Array Blocking Queue (ns)</th><th>Disruptor (ns)</th></tr>
+ <tr><td>Mean Latency</td><td>32,757</td><td>52</td></tr>
+ <tr><td>99% observations less than</td><td>2,097,152</td><td>128</td></tr>
+ <tr><td>99.99% observations less than</td><td>4,194,304</td><td>8,192</td></tr>
+</table>
 
 Mean latency per hop for the Disruptor comes out at 52 nanoseconds compared to 32,757 nanoseconds for `ArrayBlockingQueue`.  Profiling shows the use of locks and signalling via a condition variable are the main cause of latency for the `ArrayBlockingQueue`. 
 
