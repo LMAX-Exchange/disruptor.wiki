@@ -6,15 +6,15 @@ We tested the performance of the disruptor in a number of graph configurations a
 
 # Configurations
 
-<img src="http://disruptor.googlecode.com/svn/wiki/images/1p1c-unicast.png" height="100px"/>
+<img src="http://lmax-exchange.github.com/disruptor/images/1p1c-unicast.png" height="100px"/>
 
-<img src="http://disruptor.googlecode.com/svn/wiki/images/1p3c-three-stage-pipeline.png" height="110px"/>
+<img src="http://lmax-exchange.github.com/disruptor/images/1p3c-three-stage-pipeline.png" height="110px"/>
 
-<img src="http://disruptor.googlecode.com/svn/wiki/images/3p1c-sequencer.png" height="210px"/>
+<img src="http://lmax-exchange.github.com/disruptor/images/3p1c-sequencer.png" height="210px"/>
 
-<img src="http://disruptor.googlecode.com/svn/wiki/images/1p3c-multicast.png" height="210px"/>
+<img src="http://lmax-exchange.github.com/disruptor/images/1p3c-multicast.png" height="210px"/>
 
-<img src="http://disruptor.googlecode.com/svn/wiki/images/1p3c-diamond.png" height="200px"/>
+<img src="http://lmax-exchange.github.com/disruptor/images/1p3c-diamond.png" height="200px"/>
 
 
 # Throughput Performance Testing
