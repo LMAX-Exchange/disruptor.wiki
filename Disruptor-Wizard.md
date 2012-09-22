@@ -19,11 +19,11 @@ Then we add the event handlers which will process events in parallel:
 
     disruptor.handleEventsWith(handler1, handler2, handler3, handler4);
 
-And finally start the event handler threads and retrieve the configured !RingBuffer:
+And finally start the event handler threads and retrieve the configured RingBuffer:
 
     RingBuffer<ValueEvent> ringBuffer = disruptor.start();
 
-Producers can then use the !RingBuffer's nextEvent and publish functions as normal to add events to the ring buffer.
+Producers can then use the RingBuffer's nextEvent and publish functions as normal to add events to the ring buffer.
 
 ## Dependencies
 
@@ -40,9 +40,9 @@ Multiple chains can also be created:
     disruptor.handleEventsWith(handler1).then(handler2);
     disruptor.handleEventsWith(handler3).then(handler4);
 
-## Using Custom !EventProcessors
+## Using Custom EventProcessors
 
-The most common usage of the Disruptor is to provide an !EventHandler and have the Disruptor create a !BatchEventProcessor instance automatically. In cases where the behaviour of !BatchEventProcessor is not suitable, it is possible to use other types of !EventProcessor as part of the dependency chain.
+The most common usage of the Disruptor is to provide an EventHandler and have the Disruptor create a BatchEventProcessor instance automatically. In cases where the behaviour of BatchEventProcessor is not suitable, it is possible to use other types of EventProcessor as part of the dependency chain.
 
 To set up a custom event processor to process events from the ring buffer:
 
@@ -52,11 +52,11 @@ To set up a custom event processor to process events from the ring buffer:
     disruptor.handleEventsWith(processor);
     disruptor.start();
 
-The Disruptor will execute the custom processor when the start() method is called.  Then to require the custom processor handle events before a !BatchEventHandler:
+The Disruptor will execute the custom processor when the start() method is called.  Then to require the custom processor handle events before a BatchEventHandler:
 
     disruptor.after(customProcessor).handleEventsWith(anEventHandler);
 
-Alternatively, to require a !BatchEventHandler to process events before the custom processor, the !SequenceBarrier can be created from the Disruptor:
+Alternatively, to require a BatchEventHandler to process events before the custom processor, the SequenceBarrier can be created from the Disruptor:
 
     SequenceBarrier barrier = disruptor.after(batchEventHandler1, batchEventHandler2).asBarrier();
     final MyEventProcessor customProcessor = new MyEventProcessor(ringBuffer, barrier);
