@@ -17,6 +17,7 @@ Below are code snippets for usage in popular build systems:
 ### Maven
 
 Add the following snippet to dependencies section of your pom.xml file
+
     <dependency>
         <groupId>com.googlecode.disruptor</groupId>
         <artifactId>disruptor</artifactId>
@@ -26,11 +27,13 @@ Add the following snippet to dependencies section of your pom.xml file
 ### Gradle
 
 Enable dependency resolution using maven central repository:
+
     repositories {
         mavenCentral()
     }
 
 Then add disruptor to the dependencies section:
+
     dependencies {
         compile "com.googlecode.disruptor:disruptor:2.7.1"
     }
@@ -38,4 +41,5 @@ Then add disruptor to the dependencies section:
 ### Ivy
 
 Add following line to the ivy.xml:
+
     <dependency org="com.googlecode.disruptor" name="disruptor" rev="2.7.1"/>
