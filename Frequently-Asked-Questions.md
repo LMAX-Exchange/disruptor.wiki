@@ -12,13 +12,13 @@ Yes all entries exchanged in a strict FIFO manner based on the claim sequence.
 
 ### Do you relax the consistency model to gain performance?
 
-No, all changes to an event are made immediately available to the !EventProcessors of the !RingBuffer when the sequence is published.  This is key to low-latency performance.
+No, all changes to an event are made immediately available to the EventProcessors of the RingBuffer when the sequence is published.  This is key to low-latency performance.
 
 ### How do you arrange a Disruptor with multiple consumers so that each event is only consumed once?
 
-Well it depends on how much performance you want.  If you want to do 3X better than traditional approach then use the !WorkerPool.  If you require even greater performance then try a technique like what is outlined below.
+Well it depends on how much performance you want.  If you want to do 3X better than traditional approach then use the WorkerPool.  If you require even greater performance then try a technique like what is outlined below.
 
-The slightly longer answer is that it is really easy to implement inside of a !EventHandler/!EventProcessor.  E.g. if we have 4 handlers and assign each an ordinal (0 through 3), then the consumer need only do a modulo operation using the sequence number and the number of consumers and compare it to its ordinal value.
+The slightly longer answer is that it is really easy to implement inside of a EventHandler/EventProcessor.  E.g. if we have 4 handlers and assign each an ordinal (0 through 3), then the consumer need only do a modulo operation using the sequence number and the number of consumers and compare it to its ordinal value.
 
     public final class MyHandler implements EventHandler<ValueEvent>
     {
