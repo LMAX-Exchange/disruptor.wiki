@@ -52,6 +52,11 @@ We could have used [ConcurrentLinkedQueue](http://download.oracle.com/javase/1.5
 
 The results below are for 2.2Ghz Core i7-2720QM running Java 1.6.0_25 64-bit on Ubuntu 11.04.
 
+|_. |_. Array Blocking Queue (ns) |_. Disruptor (ns) |
+|<. Mean Latency |=. 32,757 |<. 52 | 
+|<. 99% observations less than |=. 2,097,152 |<. 128 | 
+|<. 99.99% observations less than |=. 4,194,304 |<. 8,192 | 
+
 || || **Array Blocking Queue (ns)** || **Disruptor (ns)** || 
 || Mean Latency || 32,757 || 52 || 
 || 99% observations less than || 2,097,152 || 128 || 
