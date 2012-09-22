@@ -26,22 +26,27 @@ As a reference we choose Doug Lea’s excellent [java.util.concurrent.ArrayBlock
 ### Nehalem 2.8Ghz – Windows 7 SP1 64-bit
 
 Comparative throughput (in ops per sec)
-|| || **Array Blocking Queue** || **Disruptor** ||
-|| Unicast: 1P – 1C || 5,339,256 || 25,998,336 ||
-|| Pipeline: 1P – 3C || 2,128,918 || 16,806,157 || 
-|| Sequencer: 3P – 1C || 5,539,531 || 13,403,268 || 
-|| Multicast: 1P – 3C || 1,077,384 || 9,377,871 || 
-|| Diamond: 1P – 3C || 2,113,941 || 16,143,613 || 
+<table>
+ <tr><th/><th>Array Blocking Queue</th><th>Disruptor</th></tr>
+ <tr><td>Unicast: 1P – 1C</td><td>5,339,256</td><td>25,998,336</td></tr>
+ <tr><td>Pipeline: 1P – 3C</td><td>2,128,918</td><td>16,806,157</td></tr>
+ <tr><td>Sequencer: 3P – 1C</td><td>5,539,531</td><td>13,403,268</td></tr> 
+ <tr><td>Multicast: 1P – 3C</td><td>1,077,384</td><td>9,377,871</td></tr>
+ <tr><td>Diamond: 1P – 3C</td><td>2,113,941</td><td>16,143,613</td></tr>
+</table>
 
 ### Sandy Bridge 2.2Ghz – Linux 2.6.38 64-bit
 
 Comparative throughput (in ops per sec)
-|| || **Array Blocking Queue** || **Disruptor** || 
-|| Unicast: 1P – 1C || 4,057,453 || 22,381,378 || 
-|| Pipeline: 1P – 3C || 2,006,903 || 15,857,913 || 
-|| Sequencer: 3P – 1C || 2,056,118 || 14,540,519 || 
-|| Multicast: 1P – 3C || 260,733 || 10,860,121 || 
-|| Diamond: 1P – 3C || 2,082,725 || 15,295,197 || 
+
+<table>
+ <tr><th/><th>Array Blocking Queue</th><th>Disruptor</th></tr> 
+ <tr><td>Unicast: 1P – 1C</td><td>4,057,453</td><td>22,381,378</td></tr>
+ <tr><td>Pipeline: 1P – 3C</td><td>2,006,903</td><td>15,857,913</td></tr>
+ <tr><td>Sequencer: 3P – 1C</td><td>2,056,118</td><td>14,540,519</td></tr>
+ <tr><td>Multicast: 1P – 3C</td><td>260,733</td><td>10,860,121</td></tr>
+ <tr><td>Diamond: 1P – 3C</td><td>2,082,725</td><td>15,295,197</td></tr>
+</table>
 
 # Latency Performance Testing
 
