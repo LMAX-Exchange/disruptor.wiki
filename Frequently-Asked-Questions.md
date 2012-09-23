@@ -1,7 +1,5 @@
 # Frequently asked questions on the Disruptor
 
-<wiki:toc/>
-
 ### Why is it called the Disruptor?
 
 Well there are two reasons.  Primarily we wanted to disrupt the common assumptions in this space because we think that they are wrong. But, to be honest, we also couldn’t resist the temptation; There was some talk about Phasers in Java at the time when we named it and, for those of you too young to care, Phasers were the Federation weapon and Disruptors the Klingon equivalent in Star Trek.
