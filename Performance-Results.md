@@ -26,6 +26,7 @@ As a reference we choose Doug Lea’s excellent [java.util.concurrent.ArrayBlock
 ### Nehalem 2.8Ghz – Windows 7 SP1 64-bit
 
 Comparative throughput (in ops per sec)
+
 <table>
  <tr><th/><th>Array Blocking Queue</th><th>Disruptor</th></tr>
  <tr><td>Unicast: 1P – 1C</td><td>5,339,256</td><td>25,998,336</td></tr>
