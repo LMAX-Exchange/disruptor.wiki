@@ -42,7 +42,7 @@ Event processors implement this interface for convenience.
 Setup the RingBuffer and barriers.
 
     RingBuffer<ValueEvent> ringBuffer =
-        new RingBuffer<ValueEvent>(ValueEntry.EVENT_FACTORY, 
+        new RingBuffer<ValueEvent>(ValueEvent.EVENT_FACTORY, 
                                    new SingleThreadedClaimStrategy(RING_SIZE),
                                    new SleepingWaitStrategy());
     
