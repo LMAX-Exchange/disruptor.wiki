@@ -1,25 +1,8 @@
 # A guide to checking out the code, building it and running the performance tests
 
 # Getting Started
+We have switched from ant to gradle. More detailed instructions on how to work on the disruptor using gradle will follow. To get started list the available tasks by issuing:
 
-**1. Check out the project locally to your machine**
+    > ./gradlew tasks
 
-    > cd ${MY_PROJECTS_HOME}
-    > svn checkout http://disruptor.googlecode.com/svn/trunk/ disruptor-read-only
-
-**2. Build a distribution**
-
-    > cd ${MY_PROJECTS_HOME}/disruptor-read-only/code
-    > ant
-
-As a result of the build you should find the following files:
-
-    ${MY_PROJECTS_HOME}/disruptor-read-only/code/target/dist/disruptor.jar
-    ${MY_PROJECTS_HOME}/disruptor-read-only/code/target/dist/disruptor-api.jar
-    ${MY_PROJECTS_HOME}/disruptor-read-only/code/target/dist/disruptor-src.jar
-
-**3. Run the performance tests**
-
-    > cd ${MY_PROJECTS_HOME}/disruptor-read-only/code
-    > ant throughput:test
-    > ant latency:test
+and take it from there. No gradle install is necessary as gradle is self-provisioning.
