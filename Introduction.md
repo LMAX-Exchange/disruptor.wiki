@@ -1,1 +1,13 @@
-Introduction to the Disruptor.
+The best way to understand what the Disruptor is, is to compare it to something well understood and quite similar in purpose.  In the case of the Disruptor this would be Java's [BlockingQueue](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/BlockingQueue.html).  Like a queue the purpose of the Disruptor is to move data (e.g. messages or events) between threads within the same process.  However there are some key features that the Disruptor provides that distinguish it from a queue.  They are:
+
+* Multicast events to consumers, with consumer dependency graph.
+* Pre-allocate memory for events.
+* Optionally lock-free.
+
+# Multicast Events
+
+This is the biggest behavioural difference between queues and the Disruptor.  When you have multiple consumers listening on the same Disruptor all events are published to all consumers in contrast to a queue where a single event will only be sent to a single consumer.  The behaviour of the Disruptor is intended to be used in cases where you need to independent multiple parallel operations on the same data.  The canonical example from LMAX is where we have three operations, journalling (writing the input data to a persistent journal file), replication (sending the input data to another machine to ensure that there is a remote copy of the data), and business logic (the real processing work).  The Executor-style event processing, where scale is found by processing different events in parallel at the same is also possible using the [WorkerPool](../blob/master/src/main/java/com/lmax/disruptor/WorkerPool.java).  Note that is bolted on top of the existing Disruptor classes and is not treated with the same first class support, hence it may not be the most efficient way that particular goal.
+
+## Consumer Dependency Graph
+
+To support real world applications of the parallel processing behaviour it was necessary to support co-ordination between the consumers.  Referring back to the example described above, it necessary to prevent the business logic consumer from making progress until the journalling and replication consumers have completed their tasks.  We call this concept gating, or more correctly the feature that is a super-set of this behaviour is called gating.  Gating happens in two places.  Firstly we need to ensure that the producers do not overrun consumers.  This is handled by adding the relevant consumers to the Disruptor by calling RingBuffer.addGatingConsumers().
