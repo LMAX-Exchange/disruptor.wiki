@@ -2,7 +2,7 @@ The LMAX Disruptor is a high performance inter-thread messaging library.  It gre
 
 ### Using the Disruptor
 * [Introduction](wiki/Introduction)
-* [Getting Started](wiki/GettingStarted)
+* [Getting Started](wiki/Getting-Started)
 * [Advanced Techniques](wiki/Advanced-Techniques)
 
 ### Developing the Disruptor
