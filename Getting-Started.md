@@ -12,7 +12,8 @@ public class LongEvent
     {
         this.value = value;
     }
-}```
+}
+```
 
 In order to allow the Disruptor to preallocate these events for us, we need to an EventFactory that will perform the construction
 
@@ -27,7 +28,8 @@ public class LongEventFactory implements EventFactory<LongEvent>
     {
         return new LongEvent();
     }
-}```
+}
+```
 
 Once we have the event defined we need to create a consumer that will handle these events.  In our case all we want to do is print the value out the the console.
 
@@ -40,7 +42,8 @@ public class LongEventHandler implements EventHandler<LongEvent>
     {
         System.out.println("Event: " + event);
     }
-}```
+}
+```
 
 We will need a source for these events, for the sake of an example I am going to assume that the data is coming from some sort of I/O device, e.g. network or file in the form of a ByteBuffer.
 
@@ -70,7 +73,8 @@ public class LongEventProducer
             ringBuffer.publish(sequence);
         }
     }
-}```
+}
+```
 
 What becomes immediately obvious is that event publication becomes more invovled that using a simple queue.  This is due to the desire for event preallocation.  In requires (at the lowest level) a 2-phase approach to message publication, i.e. claim the slot in the ring buffer then publish the available data.  It is also necessary to wrap publication in a try/finally block.  If we claim a slot in the Ring Buffer (calling RingBuffer.next()) then we must publish this sequence.  Failing to do can result in corruption of the state of the Disruptor.  Specially, in the multi-producer case this will result in the consumers stalling and being unable to recover without a restart.
 
@@ -96,4 +100,5 @@ public class LongEventProducerWithTranslator
     {
         ringBuffer.publishEvent(TRANSLATOR, bb);
     }
-}```
+}
+```
