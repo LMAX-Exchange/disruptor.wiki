@@ -17,7 +17,9 @@ Before we can understand how the Disruptor works, it is worthwhile defining a nu
 * [**EventProcessor**](../blob/master/src/main/java/com/lmax/disruptor/EventProcessor.java):  The main event loop for handling events from the Disruptor and has ownership of consumer's Sequence.  There is a single representation called [BatchEventProcessor](../blob/master/src/main/java/com/lmax/disruptor/BatchEventProcessor.java) that contains an efficient implementation of the event loop and will call back onto a used supplied implementation of the EventHandler interface.
 * [**EventHandler**](../blob/master/src/main/java/com/lmax/disruptor/EventHandler.java):  An interface that is implemented by the user and represents a consumer for the Disruptor.
 
-To put these elements into context, below is an example of how LMAX's 
+To put these elements into context, below is an example of how LMAX uses the Disruptor within its high performance core services, e.g. the exchange.
+
+![Disruptor](images/Models.png)
 
 # Multicast Events
 
