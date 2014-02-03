@@ -11,11 +11,13 @@ Before we can understand how the Disruptor works, it is worthwhile defining a nu
 * [**Ring Buffer**](../blob/master/src/main/java/com/lmax/disruptor/RingBuffer.java):  The Ring Buffer is often considered the main aspect of the Disruptor, however from 3.0 onwards the Ring Buffer is only responsible for the storing and updating of the data (Events) that move through the Disruptor.  And for some advanced use cases can be completely replaced by the user.
 * [**Sequence**](../blob/master/src/main/java/com/lmax/disruptor/Sequence.java):  The Disruptor uses Sequences as a means to identify where a particular component is up to.  Each consumer (EventProcessor) maintains a Sequence as does the Disruptor itself.  The majority of the concurrent code relies on the the movement of these Sequence values, hence the Sequence supports many of the current features of an AtomicLong.  In fact the only real difference between the 2 that the Sequence contains additional functionality to prevent false sharing between Sequences and other values.
 * [**Sequencer**](../blob/master/src/main/java/com/lmax/disruptor/Sequencer.java):  The Sequencer is the real core of the Disruptor.  The 2 implementations (single producer, multi producer) of this interface implement all of the concurrent algorithms use for fast, correct passing of data between producers and consumers.
-* SequenceBarrier
-* WaitStrategy
-* Event
-* EventProcessor
-* EventHandler
+* [**Sequence Barrier**](../blob/master/src/main/java/com/lmax/disruptor/SequenceBarrier.java):  The Sequence Barrier is produced by the Sequencer and contains references to the main published Sequence from the Sequencer and the Sequences of any dependent consumer.  It contains the logic to determine if there are any events available for the consumer to process.
+* [**Wait Strategy**](../blob/master/src/main/java/com/lmax/disruptor/WaitStrategy.java):  The Wait Strategy determines how a consumer will wait for events to be placed into the Disruptor by a producer.  More details are availble in the section about being optionally lock-free.
+* **Event**:  The unit of data passed from producer to consumer.  There is not specific code representation of the Event as it defined entirely by the user.
+* [**EventProcessor**](../blob/master/src/main/java/com/lmax/disruptor/EventProcessor.java):  The main event loop for handling events from the Disruptor and has ownership of consumer's Sequence.  There is a single representation called [BatchEventProcessor](../blob/master/src/main/java/com/lmax/disruptor/BatchEventProcessor.java) that contains an efficient implementation of the event loop and will call back onto a used supplied implementation of the EventHandler interface.
+* [**EventHandler**](../blob/master/src/main/java/com/lmax/disruptor/EventHandler.java):  An interface that is implemented by the user and represents a consumer for the Disruptor.
+
+To put these elements into context, below is an example of how LMAX's 
 
 # Multicast Events
 
