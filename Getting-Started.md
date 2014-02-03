@@ -102,3 +102,51 @@ public class LongEventProducerWithTranslator
     }
 }
 ```
+
+The other advantage of this approach is that the translator code can be pulled into a separate class and easily unit tested independently.  The Disruptor provides a number of different interfaces (EventTranslator, EventTranslatorOneArg, EventTranslatorTwoArg, etc.) that can be implemented to provide translators.  The reason for is to allow for the translators to be represented as static classes or non-capturing lambda (when Java 8 rolls around) as the arguments to the translation method are passed through the call on the Ring Buffer through to the translator.
+
+The final step is to wire the whole thing together.  It is possible to wire all of the componentts manually, however it can be a little bit complicated so a DSL is provided to simplify construction.  Some of the more complicated options are not available via the DSL, however it is suitable for most circumstances.
+
+```Java
+import com.lmax.disruptor.dsl.Disruptor;
+import com.lmax.disruptor.RingBuffer;
+
+public class LongEventMain
+{
+    public static void main(String[] args) throws Exception
+    {
+        // Executor that will be used to construct new threads for consumers
+        Executor executor = Executors.newCachedThreadPool();
+
+        // The factory for the event
+        LongEventFactory factory = new LongEventFactory();
+
+        // Specify the size of the ring buffer, must be power of 2.
+        int bufferSize = 1024;
+
+        // Construct the Disruptor
+        Disruptor<LongEvent> disruptor = new Diaruptor(factory, bufferSize, executor);
+
+        // Start the Disruptor, starts all threads running
+        disruptor.start();
+
+        // Get the ring buffer from the Disruptor to be used for publishing.
+        RingBuffer<LongEvent> ringBuffer = disruptor.getRingBuffer();
+
+        LongEventProducer producer = new LongEventProducer(ringBuffer);
+
+        ByteBuffer bb = ByteBuffer.allocate(8);
+        for (long l = 0; true; l++)
+        {
+            bb.putLong(0, l);
+            producer.onData(bb);
+            Thread.sleep(1000);
+        }
+    }
+}
+```
+
+# Basic Tuning Options
+
+Using the above approach will work functionally in the widest set of deployment scenarios.
+
