@@ -21,8 +21,6 @@ import com.lmax.disruptor.EventFactory;
 
 public class LongEventFactory implements EventFactory<LongEvent>
 {
-    public static final LongEventFactory INSTANCE = new LongEventFactory();
-
     public LongEvent newInstance()
     {
         return new LongEvent();
@@ -33,7 +31,7 @@ public class LongEventFactory implements EventFactory<LongEvent>
 Once we have the event defined we need to create a consumer that will handle these events.  In our case all we want to do is print the value out the the console.
 
 ```Java
-import com.lmax.disruptor.EventHandler
+import com.lmax.disruptor.EventHandler;
 
 public class LongEventHandler implements EventHandler<LongEvent>
 {
@@ -47,13 +45,13 @@ public class LongEventHandler implements EventHandler<LongEvent>
 We will need a source for these events, for the sake of an example I am going to assume that the data is coming from some sort of I/O device, e.g. network or file in the form of a ByteBuffer.
 
 ```Java
-import com.lmax.disruptor.RingBuffer
+import com.lmax.disruptor.RingBuffer;
 
 public class LongEventProducer
 {
     private final RingBuffer<LongEvent> ringBuffer;
 
-    public class LongEventProducer(RingBuffer<LongEvent> ringBuffer)
+    public LongEventProducer(RingBuffer<LongEvent> ringBuffer)
     {
         this.ringBuffer = ringBuffer;
     }
@@ -86,6 +84,12 @@ import com.lmax.disruptor.EventTranslatorOneArg;
 public class LongEventProducerWithTranslator
 {
     private final RingBuffer<LongEvent> ringBuffer;
+    
+    public LongEventProducerWithTranslator(RingBuffer<LongEvent> ringBuffer)
+    {
+        this.ringBuffer = ringBuffer;
+    }
+    
     private static final EventTranslatorOneArg<LongEvent, ByteBuffer> TRANSLATOR =
         new EventTranslatorOneArg<LongEvent, ByteBuffer>()
         {
@@ -93,7 +97,7 @@ public class LongEventProducerWithTranslator
             {
                 event.set(bb.getLong(0));
             }
-        }
+        };
 
     public void onData(ByteBuffer bb)
     {
@@ -109,6 +113,9 @@ The final step is to wire the whole thing together.  It is possible to wire all 
 ```Java
 import com.lmax.disruptor.dsl.Disruptor;
 import com.lmax.disruptor.RingBuffer;
+import java.nio.ByteBuffer;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
 
 public class LongEventMain
 {
@@ -125,6 +132,9 @@ public class LongEventMain
 
         // Construct the Disruptor
         Disruptor<LongEvent> disruptor = new Disruptor(factory, bufferSize, executor);
+
+        // Connect the handler
+        disruptor.handleEventsWith(new LongEventHandler());
 
         // Start the Disruptor, starts all threads running
         disruptor.start();
@@ -148,4 +158,3 @@ public class LongEventMain
 # Basic Tuning Options
 
 Using the above approach will work functionally in the widest set of deployment scenarios.
-
