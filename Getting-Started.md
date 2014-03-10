@@ -108,7 +108,7 @@ public class LongEventProducerWithTranslator
 
 The other advantage of this approach is that the translator code can be pulled into a separate class and easily unit tested independently.  The Disruptor provides a number of different interfaces (EventTranslator, EventTranslatorOneArg, EventTranslatorTwoArg, etc.) that can be implemented to provide translators.  The reason for is to allow for the translators to be represented as static classes or non-capturing lambda (when Java 8 rolls around) as the arguments to the translation method are passed through the call on the Ring Buffer through to the translator.
 
-The final step is to wire the whole thing together.  It is possible to wire all of the componentts manually, however it can be a little bit complicated so a DSL is provided to simplify construction.  Some of the more complicated options are not available via the DSL, however it is suitable for most circumstances.
+The final step is to wire the whole thing together.  It is possible to wire all of the components manually, however it can be a little bit complicated so a DSL is provided to simplify construction.  Some of the more complicated options are not available via the DSL, however it is suitable for most circumstances.
 
 ```Java
 import com.lmax.disruptor.dsl.Disruptor;
@@ -157,4 +157,60 @@ public class LongEventMain
 
 # Basic Tuning Options
 
-Using the above approach will work functionally in the widest set of deployment scenarios.
+Using the above approach will work functionally in the widest set of deployment scenarios.  However, if you able to make certain assumptions about the hardware and software environment that the Disruptor will run in then you can take advantage of a number of tuning options to improve performance.  There are 2 main options for tuning, single vs. multiple producers and alternative wait strategies.
+
+## Single vs. Multiple Producers
+
+One of the best ways to improve performance in concurrect systems is to ahere to the [Single Writer Princple](http://mechanical-sympathy.blogspot.co.nz/2011/09/single-writer-principle.html), this applies to the Disruptor.  If you are in the situation where there will only ever be a single thread producing events into the Disruptor, then you can take advantage of this to gain additional performance.
+
+```Java
+public class LongEventMain
+{
+    public static void main(String[] args) throws Exception
+    {
+        //.....
+        // Construct the Disruptor with a SingleProducerSequencer
+        Disruptor<LongEvent> disruptor = new Disruptor(factory, 
+                                                       bufferSize,
+                                                       ProducerType.SINGLE, // Single producer
+                                                       new BlockingWaitStrategy(),
+                                                       executor);
+
+        //.....
+    }
+}
+```
+
+To give an indication of how much of a performance advantage can be achieved through this technique we can change the producer type in the [OneToOne performance test](../blob/master/src/perftest/java/com/lmax/disruptor/sequenced/OneToOneSequencedThroughputTest.java).  Tests run on i7 Sandy Bridge MacBook Air.
+
+### Multiple Producer
+
+    Run 0, Disruptor=26,553,372 ops/sec
+    Run 1, Disruptor=28,727,377 ops/sec
+    Run 2, Disruptor=29,806,259 ops/sec
+    Run 3, Disruptor=29,717,682 ops/sec
+    Run 4, Disruptor=28,818,443 ops/sec
+    Run 5, Disruptor=29,103,608 ops/sec
+    Run 6, Disruptor=29,239,766 ops/sec
+
+### Single Producer
+
+    Run 0, Disruptor=89,365,504 ops/sec
+    Run 1, Disruptor=77,579,519 ops/sec
+    Run 2, Disruptor=78,678,206 ops/sec
+    Run 3, Disruptor=80,840,743 ops/sec
+    Run 4, Disruptor=81,037,277 ops/sec
+    Run 5, Disruptor=81,168,831 ops/sec
+    Run 6, Disruptor=81,699,346 ops/sec
+
+## Alternative Wait Strategies
+
+The default wait strategy used by the Disruptor is the BlockingWaitStrategy.  Internally the BlockingWaitStrategy uses a typical lock and condition variable to handle thread wake-up.  The BlockingWaitStrategy is the slowest of the available wait strategies, but is the most conservative with the respect to CPU usage and will give the most consistent behaviour across the widest variety of deployment options.  However, again knowledge of the deployed system can allow for additional performance.
+
+### [SleepingWaitStrategy](../blob/master/src/main/java/com/lmax/disruptor/SleepingWaitStrategy.java)
+
+Like the BlockingWaitStrategy the SleepingWaitStrategy it attempts to be conservative with CPU usage, by using a simple busy wait loop, but uses a call to [LockSupport.parkNanos(1)](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/LockSupport.html#parkNanos(long)) in the middle of the loop.  On a typical Linux system this will pause the thread for around 60µs.  However it has the benefit that the producing thread does not need to take any action other increment the appropriate counter and does not require the cost of signalling a condition variable.  However, the mean latency of moving the event between the producer and consumer threads will be higher.  It works best in situations where low latency is not required, but a low impact on the producing thread is desired.  A common use case is for asynchronous logging.
+
+### [YieldingWaitStrategy](../blob/master/src/main/java/com/lmax/disruptor/YieldingWaitStrategy.java)
+
+### [BusySpinWaitStrategy](../blob/master/src/main/java/com/lmax/disruptor/BusySpinWaitStrategy.java)
