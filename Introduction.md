@@ -40,7 +40,7 @@ Referring to Figure 1. there are 3 consumers listening for Events from the Ring 
 
 One of the goals of the Disruptor was to enable use within a low latency environment.  Within low-latency systems it is necessary to reduce or remove memory allocations.  In Java-based system the purpose is to reduce the number stalls due to garbage collection (in low-latency C/C++ systems, heavy memory allocation is also problematic due to the contention that be placed on the memory allocator).
 
-To support this the user user is able to preallocate the storage required for the events within the Disruptor.  During construction and EventFactory is supplied by the user and will be called for each entry in the Disruptor's Ring Buffer.  When publishing new data to the Disruptor the API will allow the user to get hold of the constructed object so that they can call methods or update fields on that store object.  The Disruptor provides guarantees that these operations will be concurrency-safe as long as they are implemented correctly.
+To support this the user is able to preallocate the storage required for the events within the Disruptor.  During construction and EventFactory is supplied by the user and will be called for each entry in the Disruptor's Ring Buffer.  When publishing new data to the Disruptor the API will allow the user to get hold of the constructed object so that they can call methods or update fields on that store object.  The Disruptor provides guarantees that these operations will be concurrency-safe as long as they are implemented correctly.
 
 # Optionally Lock-free
 
