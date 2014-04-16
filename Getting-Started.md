@@ -1,6 +1,6 @@
 # Getting the Disruptor
 
-The Disruptor jar file is available from [Maven Central](http://search.maven.org/#search%7Cga%7C1%7Cdisruptor) and can be integrated into your dependency manager of choice from there.  You can also download the binary from our [downloads](wiki/Downloads) page on the Wiki.  The observant will note that it is just a link to the binaries on Maven Central.
+The Disruptor jar file is available from [Maven Central](http://search.maven.org/#search%7Cga%7C1%7Cdisruptor) and can be integrated into your dependency manager of choice from there.  You can also download the binary from our [downloads](Downloads) page on the Wiki.  The observant will note that it is just a link to the binaries on Maven Central.
 
 # Basic Event Produce and Consume
 
