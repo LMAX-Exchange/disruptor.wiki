@@ -1,3 +1,7 @@
+# Getting the Disruptor
+
+The Disruptor jar file is available from [Maven Central](http://search.maven.org/#search%7Cga%7C1%7Cdisruptor) and can be integrated into your dependency manager of choice from there.  You can also download the binary from our [downloads](wiki/Downloads) page on the Wiki.  The observant will note that it is just a link to the binaries on Maven Central.
+
 # Basic Event Produce and Consume
 
 To get started with the Disruptor we are going to consider very simple and contrived example, one that will pass a single long value from a producer to a consumer, where the consumer will simply print out the value.  Firstly we will define the Event that will carry the data.
