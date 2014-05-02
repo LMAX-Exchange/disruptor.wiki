@@ -161,7 +161,7 @@ public class LongEventMain
 
 ### Using Java 8
 
-One of the design influences of the Disruptor's API was that Java 8 was going to rely on the concept of [Functional Interfaces](http://docs.oracle.com/javase/8/docs/api/java/lang/FunctionalInterface.html) to serve as type declarations for Java Lambdas.  Most of the interface definitions in the Disruptor API fit the requirements of a Functional Interface so that in most cases a Lambda can be used instead of a custom class, which can reduce the boiler place required.
+One of the design influences of the Disruptor's API was that Java 8 was going to rely on the concept of [Functional Interfaces](http://docs.oracle.com/javase/8/docs/api/java/lang/FunctionalInterface.html) to serve as type declarations for Java Lambdas.  Most of the interface definitions in the Disruptor API fit the requirements of a Functional Interface so that a Lambda can be used instead of a custom class, which can reduce the boiler place required.
 
 ```Java
 import com.lmax.disruptor.dsl.Disruptor;
