@@ -181,7 +181,7 @@ public class LongEventMain
         int bufferSize = 1024;
 
         // Construct the Disruptor
-        Disruptor<LongEvent> disruptor = new Disruptor<>(() -> new LongEvent(), bufferSize, executor);
+        Disruptor<LongEvent> disruptor = new Disruptor<>(LongEvent::new, bufferSize, executor);
 
         // Connect the handler
         disruptor.handleEventsWith((event, sequence, endOfBatch) -> System.out.println("Event: " + event));
@@ -230,11 +230,6 @@ import java.util.concurrent.Executors;
 
 public class LongEventMain
 {
-    public static LongEvent createLongEvent()
-    {
-        return new LongEvent();
-    }
-
     public static void handleEvent(LongEvent event, long sequence, boolean endOfBatch)
     {
         System.out.println(event);
@@ -254,9 +249,7 @@ public class LongEventMain
         int bufferSize = 1024;
 
         // Construct the Disruptor
-        Disruptor<LongEvent> disruptor = new Disruptor<>(LongEventMain::createLongEvent,
-                                                         bufferSize,
-                                                         executor);
+        Disruptor<LongEvent> disruptor = new Disruptor<>(LongEvent::new, bufferSize, executor);
 
         // Connect the handler
         disruptor.handleEventsWith(LongEventMain::handleEvent);
