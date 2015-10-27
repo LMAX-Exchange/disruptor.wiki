@@ -79,6 +79,8 @@ public class LongEventProducer
 
 What becomes immediately obvious is that event publication becomes more invovled that using a simple queue.  This is due to the desire for event preallocation.  In requires (at the lowest level) a 2-phase approach to message publication, i.e. claim the slot in the ring buffer then publish the available data.  It is also necessary to wrap publication in a try/finally block.  If we claim a slot in the Ring Buffer (calling RingBuffer.next()) then we must publish this sequence.  Failing to do can result in corruption of the state of the Disruptor.  Specially, in the multi-producer case this will result in the consumers stalling and being unable to recover without a restart.
 
+### Using version 3 Translators
+
 With version 3.0 of the Disruptor a richer Lambda-style API was added to help developers by encapsulating this complexity within the Ring Buffer, so post-3.0 the preferred approach for publishing messages is via the Event Publisher/Event Translator portion of the API.  E.g.
 
 ```Java
