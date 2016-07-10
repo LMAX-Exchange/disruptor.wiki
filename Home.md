@@ -15,3 +15,6 @@ The LMAX Disruptor is a high performance inter-thread messaging library.  It gre
 ### Design and Implementation
 * Single Producer Algorithm
 * Multiple Producer Algorithm
+
+### Known Issues
+* On 32 bit Linux systems it appears that `LockSupport.parkNanos()` is quite expensive, therefore using the SleepingWaitStrategy is not recommended.
