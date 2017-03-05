@@ -77,7 +77,7 @@ public class LongEventProducer
 }
 ```
 
-What becomes immediately obvious is that event publication becomes more invovled that using a simple queue.  This is due to the desire for event preallocation.  In requires (at the lowest level) a 2-phase approach to message publication, i.e. claim the slot in the ring buffer then publish the available data.  It is also necessary to wrap publication in a try/finally block.  If we claim a slot in the Ring Buffer (calling RingBuffer.next()) then we must publish this sequence.  Failing to do can result in corruption of the state of the Disruptor.  Specially, in the multi-producer case this will result in the consumers stalling and being unable to recover without a restart.
+What becomes immediately obvious is that event publication becomes more involved than using a simple queue.  This is due to the desire for event preallocation.  It requires (at the lowest level) a 2-phase approach to message publication, i.e. claim the slot in the ring buffer then publish the available data.  It is also necessary to wrap publication in a try/finally block.  If we claim a slot in the Ring Buffer (calling RingBuffer.next()) then we must publish this sequence.  Failing to do so can result in corruption of the state of the Disruptor.  Specifically, in the multi-producer case this will result in the consumers stalling and being unable to recover without a restart.
 
 ### Using version 3 Translators
 
