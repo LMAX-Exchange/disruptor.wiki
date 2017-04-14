@@ -333,7 +333,7 @@ The BusySpinWaitStrategy is the highest performing Wait Strategy, but puts the h
 
 # Clearing Objects From the Ring Buffer
 
-When passing data via the Disruptor, it is possible for objects to live longer than intended.  To avoid this happening it may be necessary to clear out the event after processing it.
+When passing data via the Disruptor, it is possible for objects to live longer than intended.  To avoid this happening it may be necessary to clear out the event after processing it.  If you have a single event handler clearing out the value within the same handler is sufficient.  If you have a chain of event handlers, then you may need a specific handler placed at the end of the chain to handle clearing out the object.
 
 ```Java
 class ObjectEvent<T>
@@ -346,19 +346,26 @@ class ObjectEvent<T>
     }
 }
 
-public class ObjectEventHandler<T> implements EventHandler<ObjectEvent<T>>
+public class ClearingEventHandler<T> implements EventHandler<ObjectEvent<T>>
 {
     public void onEvent(ObjectEvent<T> event, long sequence, boolean endOfBatch)
     {
-        T t = event.val;
-        // Do stuff
-
         // Failing to call clear here will result in the 
         // object associated with the event to live until
         // it is overwritten once the ring buffer has wrapped
         // around to the beginning.
         event.clear(); 
     }
+}
+
+public static void main(String[] args)
+{
+    Disruptor<ObjectEvent<String>> disruptor = new Disruptor<>(
+        () -> ObjectEvent<String>(), bufferSize, executor);
+
+    disruptor
+        .handleEventsWith(new ProcessingEventHandler())
+        .then(new ClearingObjectHandler());
 }
 ```
 
