@@ -331,7 +331,7 @@ The YieldingWaitStrategy is one of 2 Wait Strategies that can be use in low late
 
 The BusySpinWaitStrategy is the highest performing Wait Strategy, but puts the highest constraints on the deployment environment.  This wait strategy should only be used if the number of Event Handler threads is smaller than the number of **physical** cores on the box.  E.g. hyper-threading should be disabled.
 
-# Clearing Object From the Ring Buffer
+# Clearing Objects From the Ring Buffer
 
 When passing data via the Disruptor, it is possible for objects to live longer than intended.  To avoid this happening it may be necessary to clear out the event after processing it.
 
