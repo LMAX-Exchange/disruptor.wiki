@@ -286,12 +286,8 @@ public class LongEventMain
     {
         //.....
         // Construct the Disruptor with a SingleProducerSequencer
-        Disruptor<LongEvent> disruptor = new Disruptor(factory, 
-                                                       bufferSize,
-                                                       ProducerType.SINGLE, // Single producer
-                                                       new BlockingWaitStrategy(),
-                                                       executor);
-
+        Disruptor<LongEvent> disruptor = new Disruptor(
+            factory, bufferSize, ProducerType.SINGLE, new BlockingWaitStrategy(), executor);
         //.....
     }
 }
@@ -334,3 +330,35 @@ The YieldingWaitStrategy is one of 2 Wait Strategies that can be use in low late
 ### [BusySpinWaitStrategy](../blob/master/src/main/java/com/lmax/disruptor/BusySpinWaitStrategy.java)
 
 The BusySpinWaitStrategy is the highest performing Wait Strategy, but puts the highest constraints on the deployment environment.  This wait strategy should only be used if the number of Event Handler threads is smaller than the number of **physical** cores on the box.  E.g. hyper-threading should be disabled.
+
+# Clearing Object From the Ring Buffer
+
+When passing data via the Disruptor, it is possible for objects to live longer than intended.  To avoid this happening it may be necessary to clear out the event after processing it.
+
+```Java
+class ObjectEvent<T>
+{
+    T val;
+
+    void clear()
+    {
+        val = null;
+    }
+}
+
+public class ObjectEventHandler<T> implements EventHandler<ObjectEvent<T>>
+{
+    public void onEvent(ObjectEvent<T> event, long sequence, boolean endOfBatch)
+    {
+        T t = event.val;
+        // Do stuff
+
+        // Failing to call clear here will result in the 
+        // object associated with the event to live until
+        // it is overwritten once the ring buffer has wrapped
+        // around to the beginning.
+        event.clear(); 
+    }
+}
+```
+
