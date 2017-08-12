@@ -277,7 +277,7 @@ Using the above approach will work functionally in the widest set of deployment 
 
 ## Single vs. Multiple Producers
 
-One of the best ways to improve performance in concurrect systems is to ahere to the [Single Writer Princple](http://mechanical-sympathy.blogspot.co.nz/2011/09/single-writer-principle.html), this applies to the Disruptor.  If you are in the situation where there will only ever be a single thread producing events into the Disruptor, then you can take advantage of this to gain additional performance.
+One of the best ways to improve performance in concurrent systems is to adhere to the [Single Writer Principle](http://mechanical-sympathy.blogspot.co.nz/2011/09/single-writer-principle.html), this applies to the Disruptor.  If you are in the situation where there will only ever be a single thread producing events into the Disruptor, then you can take advantage of this to gain additional performance.
 
 ```Java
 public class LongEventMain
