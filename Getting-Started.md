@@ -119,17 +119,13 @@ The final step is to wire the whole thing together.  It is possible to wire all 
 ```Java
 import com.lmax.disruptor.dsl.Disruptor;
 import com.lmax.disruptor.RingBuffer;
+import com.lmax.disruptor.util.DaemonThreadFactory;
 import java.nio.ByteBuffer;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Executors;
 
 public class LongEventMain
 {
     public static void main(String[] args) throws Exception
     {
-        // Executor that will be used to construct new threads for consumers
-        Executor executor = Executors.newCachedThreadPool();
-
         // The factory for the event
         LongEventFactory factory = new LongEventFactory();
 
@@ -137,7 +133,7 @@ public class LongEventMain
         int bufferSize = 1024;
 
         // Construct the Disruptor
-        Disruptor<LongEvent> disruptor = new Disruptor<>(factory, bufferSize, executor);
+        Disruptor<LongEvent> disruptor = new Disruptor<>(factory, bufferSize, DaemonThreadFactory.INSTANCE);
 
         // Connect the handler
         disruptor.handleEventsWith(new LongEventHandler());
@@ -168,22 +164,18 @@ One of the design influences of the Disruptor's API was that Java 8 was going to
 ```Java
 import com.lmax.disruptor.dsl.Disruptor;
 import com.lmax.disruptor.RingBuffer;
+import com.lmax.disruptor.util.DaemonThreadFactory;
 import java.nio.ByteBuffer;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Executors;
 
 public class LongEventMain
 {
     public static void main(String[] args) throws Exception
     {
-        // Executor that will be used to construct new threads for consumers
-        Executor executor = Executors.newCachedThreadPool();
-
         // Specify the size of the ring buffer, must be power of 2.
         int bufferSize = 1024;
 
         // Construct the Disruptor
-        Disruptor<LongEvent> disruptor = new Disruptor<>(LongEvent::new, bufferSize, executor);
+        Disruptor<LongEvent> disruptor = new Disruptor<>(LongEvent::new, bufferSize, DaemonThreadFactory.INSTANCE);
 
         // Connect the handler
         disruptor.handleEventsWith((event, sequence, endOfBatch) -> System.out.println("Event: " + event));
@@ -224,9 +216,8 @@ Give that method references can be used instead of anonymous lamdbas it is possi
 ```Java
 import com.lmax.disruptor.dsl.Disruptor;
 import com.lmax.disruptor.RingBuffer;
+import com.lmax.disruptor.util.DaemonThreadFactory;
 import java.nio.ByteBuffer;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Executors;
 
 public class LongEventMain
 {
@@ -242,14 +233,11 @@ public class LongEventMain
 
     public static void main(String[] args) throws Exception
     {
-        // Executor that will be used to construct new threads for consumers
-        Executor executor = Executors.newCachedThreadPool();
-
         // Specify the size of the ring buffer, must be power of 2.
         int bufferSize = 1024;
 
         // Construct the Disruptor
-        Disruptor<LongEvent> disruptor = new Disruptor<>(LongEvent::new, bufferSize, executor);
+        Disruptor<LongEvent> disruptor = new Disruptor<>(LongEvent::new, bufferSize, DaemonThreadFactory.INSTANCE);
 
         // Connect the handler
         disruptor.handleEventsWith(LongEventMain::handleEvent);
@@ -287,7 +275,7 @@ public class LongEventMain
         //.....
         // Construct the Disruptor with a SingleProducerSequencer
         Disruptor<LongEvent> disruptor = new Disruptor(
-            factory, bufferSize, ProducerType.SINGLE, new BlockingWaitStrategy(), executor);
+            factory, bufferSize, ProducerType.SINGLE, new BlockingWaitStrategy(), DaemonThreadFactory.INSTANCE);
         //.....
     }
 }
@@ -361,7 +349,7 @@ public class ClearingEventHandler<T> implements EventHandler<ObjectEvent<T>>
 public static void main(String[] args)
 {
     Disruptor<ObjectEvent<String>> disruptor = new Disruptor<>(
-        () -> ObjectEvent<String>(), bufferSize, executor);
+        () -> ObjectEvent<String>(), bufferSize, DaemonThreadFactory.INSTANCE);
 
     disruptor
         .handleEventsWith(new ProcessingEventHandler())
