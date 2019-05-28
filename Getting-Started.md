@@ -279,7 +279,7 @@ public class LongEventMain
         //.....
         // Construct the Disruptor with a SingleProducerSequencer
         Disruptor<LongEvent> disruptor = new Disruptor(
-            factory, bufferSize, ProducerType.SINGLE, new BlockingWaitStrategy(), DaemonThreadFactory.INSTANCE);
+            factory, bufferSize, DaemonThreadFactory.INSTANCE, ProducerType.SINGLE, new BlockingWaitStrategy());
         //.....
     }
 }
