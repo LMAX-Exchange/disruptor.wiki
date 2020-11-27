@@ -6,16 +6,25 @@ We tested the performance of the disruptor in a number of graph configurations a
 
 # Configurations
 
-<img src="http://lmax-exchange.github.com/disruptor/images/1p1c-unicast.png" height="100px"/>
+## Unicast: 1P – 1C
 
-<img src="http://lmax-exchange.github.com/disruptor/images/1p3c-three-stage-pipeline.png" height="110px"/>
+![Unicast: 1P – 1C](http://lmax-exchange.github.io/disruptor/resources/images/unicast1p1c.png)
 
-<img src="http://lmax-exchange.github.com/disruptor/images/3p1c-sequencer.png" height="210px"/>
+## Three Step Pipeline: 1P – 3C
 
-<img src="http://lmax-exchange.github.com/disruptor/images/1p3c-multicast.png" height="210px"/>
+![Three Step Pipeline: 1P – 3C](http://lmax-exchange.github.io/disruptor/resources/images/threestep1p3c.png)
 
-<img src="http://lmax-exchange.github.com/disruptor/images/1p3c-diamond.png" height="200px"/>
+## Sequencer: 3P – 1C
 
+![Sequencer: 3P – 1C](http://lmax-exchange.github.io/disruptor/resources/images/sequencer3p1c.png)
+
+## Multicast: 1P – 3C
+
+![Multicast: 1P – 3C](http://lmax-exchange.github.io/disruptor/resources/images/multicast1p3c.png)
+
+## Diamond: 1P – 3C
+
+![Diamond: 1P – 3C](http://lmax-exchange.github.io/disruptor/resources/images/diamond1p3c.png)
 
 # Throughput Performance Testing
 
