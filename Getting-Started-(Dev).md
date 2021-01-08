@@ -31,4 +31,4 @@ As a result of the build you should find the following files:
 
     > cd ${MY_PROJECTS_HOME}/disruptor
     > ./gradlew perfJar
-    > java -cp build/libs/disruptor-perf-3.3.0.jar [test name, e.g. com.lmax.disruptor.sequenced.OneToOneSequencedThroughputTest]
+    > java -cp build/libs/disruptor-perf-*.jar [test name, e.g. com.lmax.disruptor.sequenced.OneToOneSequencedThroughputTest]
