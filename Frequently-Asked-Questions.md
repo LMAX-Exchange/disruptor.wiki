@@ -14,8 +14,6 @@ No, all changes to an event are made immediately available to the EventProcessor
 
 ### How do you arrange a Disruptor with multiple consumers so that each event is only consumed once?
 
-There are 2 approaches, the first is to use the WorkerPool.  The second it to use the 'striped' EventHandler approach described below.
-
 If we have 4 handlers and assign each an ordinal (0 through 3), then the consumer need only do a modulo operation using the sequence number and the number of consumers and compare it to its ordinal value.
 
     public final class MyHandler implements EventHandler<ValueEvent>
